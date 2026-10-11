@@ -16,7 +16,7 @@ Untuk mengatasinya, penelitian ini menggabungkan tiga pendekatan utama:
 
 ### B. Formulasi Masalah (Rumusan Masalah)
 1. **Implementasi Model & Loss Function:** Bagaimana implementasi arsitektur **EfficientViT-B3** dengan fungsi rugi **Weighted Cross-Entropy** untuk klasifikasi penyakit daun kentang pada lingkungan tidak terkontrol?
-2. **Efektivitas Optimasi Optuna:** Bagaimana efektivitas pencarian *hyperparameter* secara otomatis menggunakan *framework* **Optuna** dalam menemukan kombinasi *hyperparameter* yang optimal (*learning rate*, *weight decay*, *batch size*, dan *optimizer*) pada model EfficientViT-M1?
+2. **Efektivitas Optimasi Optuna:** Bagaimana efektivitas pencarian *hyperparameter* secara otomatis menggunakan *framework* **Optuna** dalam menemukan kombinasi *hyperparameter* yang optimal (*learning rate*, *weight decay*, *batch size*, dan *optimizer*) pada model EfficientViT-B3?
 3. **Analisis Performa:** Bagaimana perubahan performa model EfficientViT-B3 setelah diterapkan Weighted Cross-Entropy dan optimasi *hyperparameter* menggunakan Optuna berdasarkan metrik *accuracy*, *precision*, *recall*, dan *F1-score* dibandingkan dengan model *baseline*?
 
 ---

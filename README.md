@@ -10,7 +10,7 @@ Tanaman Kentang (*Solanum tuberosum L.*) merupakan salah satu komoditas hortikul
 Kendati demikian, penerapannya di lapangan nyata dihadapkan pada dataset berkarakteristik kompleks dari lingkungan tidak terkontrol (*uncontrolled environment*). Dataset dari Shabrina et al. memiliki tantangan berupa variasi latar belakang tanah, bayangan, intensitas pencahayaan alami (*visual noise*), sudut pengambilan gambar yang beragam, serta **ketimpangan jumlah sampel data (*class imbalance*)** pada 7 kelas yang diuji.
 
 Untuk mengatasinya, penelitian ini menggabungkan tiga pendekatan utama:
-1. **Arsitektur EfficientViT-B3:** *Lightweight Vision Transformer* yang mampu menangkap ketergantungan spasial global secara efisien (sekitar 49 juta parameter dan beban komputasi sebesar 4,0 GFLOPs pada input berukuran 224 × 224 piksel, serta mencapai Top-1 accuracy sebesar 83,5% pada ImageNet-1K ).
+1. **Arsitektur EfficientViT-B3:** *Lightweight Vision Transformer* yang mampu menangkap ketergantungan spasial global secara efisien (memiliki sekitar 49 juta parameter dan beban komputasi sebesar 4,0 GFLOPs pada input berukuran 224 × 224 piksel, serta mencapai Top-1 accuracy sebesar 83,5% pada ImageNet-1K ).
 2. **Weighted Cross-Entropy Loss:** Fungsi rugi dengan pembobotan kelas (*class weights*) untuk menangani *class imbalance* secara matematis tanpa manipulasi data buatan.
 3. **Optuna Framework:** *Framework* optimasi otomatis untuk mengeksplorasi dan menemukan kombinasi *hyperparameter* paling presisi (*learning rate*, *weight decay*, *batch size*, dan *optimizer*).
 

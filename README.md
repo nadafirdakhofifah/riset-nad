@@ -73,3 +73,106 @@ Berdasarkan *research gap* di atas, penelitian ini mengambil peluang pengembanga
 1. **Shabrina, N. H., Indarti, S., Maharani, R., Kristiyanti, D. A., Irmawati, Prastomo, N., & Me, T. A.** (2024). *A novel dataset of potato leaf disease in uncontrolled environment*. **Data in Brief**, 52, 109955. DOI: `10.1016/j.dib.2023.109955`
 2. **Rofiqi, H. K., Noersasongko, E., Winarno, S., & Soeleman, M. A.** (2026). *Augmentation Strategy and Hyperparameter Optimization Using Optuna for Potato Leaf Disease Classification in Uncontrolled Environment*. **Jurnal Teknik Informatika (JUTIF)**, 7(2), 743–759. DOI: `10.52436/1.jutif.2026.7.2.4898`
 3. **Liu, X. et al.** *EfficientViT: Lightweight Multi-Scale Attention for High-Resolution Vision*. (Referensi Utama Arsitektur EfficientViT).
+
+## 6. Rencana Evaluation Metric
+
+### 6.1 Tujuan Evaluasi
+
+Evaluasi dilakukan untuk mengukur performa model klasifikasi penyakit daun kentang menggunakan **EfficientViT-B3** sebelum dan sesudah optimasi hiperparameter dengan **Optuna** serta penerapan **Weighted Cross-Entropy**. Evaluasi bertujuan mengetahui apakah optimasi yang dilakukan dapat meningkatkan kemampuan model dalam mengklasifikasikan tujuh kelas secara tepat, terutama pada kelas dengan jumlah data yang lebih sedikit.
+
+### 6.2 Skenario Eksperimen
+
+Penelitian membandingkan dua skenario eksperimen berikut.
+
+| Eksperimen | Model | Konfigurasi |
+|---|---|---|
+| Eksperimen 1 — Baseline | EfficientViT-B3 | Menggunakan konfigurasi hiperparameter awal dan Weighted Cross-Entropy. |
+| Eksperimen 2 — Optimasi | EfficientViT-B3 | Menggunakan Weighted Cross-Entropy dan konfigurasi hiperparameter terbaik hasil pencarian Optuna. |
+
+Kedua eksperimen dievaluasi menggunakan **test set yang sama** agar perbandingan performa dilakukan secara adil.
+
+### 6.3 Metrik Evaluasi
+
+Metrik yang digunakan dalam penelitian ini meliputi:
+
+#### 1. Accuracy
+
+Accuracy mengukur proporsi seluruh prediksi yang benar terhadap jumlah keseluruhan data yang dievaluasi.
+
+\[
+Accuracy = \frac{TP+TN}{TP+TN+FP+FN}
+\]
+
+Accuracy digunakan untuk mengetahui ketepatan prediksi model secara keseluruhan. Namun, metrik ini tidak cukup untuk menggambarkan performa pada setiap kelas ketika distribusi data tidak seimbang.
+
+#### 2. Precision
+
+Precision mengukur proporsi prediksi suatu kelas yang benar dibandingkan dengan seluruh prediksi yang diberikan untuk kelas tersebut.
+
+\[
+Precision = \frac{TP}{TP+FP}
+\]
+
+Precision membantu mengetahui seberapa tepat model ketika memprediksi suatu kelas penyakit daun kentang.
+
+#### 3. Recall
+
+Recall mengukur proporsi data aktual suatu kelas yang berhasil dikenali dengan benar oleh model.
+
+\[
+Recall = \frac{TP}{TP+FN}
+\]
+
+Recall penting untuk mengetahui kemampuan model dalam mengenali citra dari setiap kelas, termasuk kelas yang memiliki jumlah data relatif sedikit.
+
+#### 4. F1-score
+
+F1-score merupakan rata-rata harmonik antara precision dan recall.
+
+\[
+F1 = 2 \times \frac{Precision \times Recall}{Precision+Recall}
+\]
+
+F1-score digunakan untuk menilai keseimbangan antara precision dan recall. Penelitian ini akan menggunakan **Macro F1-score sebagai metrik utama** karena setiap kelas mendapatkan bobot yang sama dalam perhitungan, terlepas dari jumlah sampel masing-masing kelas.
+
+### 6.4 Confusion Matrix
+
+Confusion matrix digunakan sebagai evaluasi pendukung untuk melihat jumlah prediksi benar dan salah pada setiap kelas. Melalui matriks ini, dapat diketahui kelas penyakit yang sering tertukar oleh model serta kelas yang masih sulit diklasifikasikan.
+
+### 6.5 Rencana Perbandingan Hasil
+
+Hasil evaluasi kedua eksperimen akan dibandingkan menggunakan tabel berikut.
+
+| Metrik | Baseline | Setelah Optimasi Optuna | Perubahan |
+|---|---:|---:|---:|
+| Accuracy | — | — | — |
+| Macro Precision | — | — | — |
+| Macro Recall | — | — | — |
+| **Macro F1-score** | — | — | — |
+
+Nilai perubahan dihitung dari selisih skor model setelah optimasi dengan skor baseline. Hasil positif menunjukkan peningkatan, sedangkan hasil negatif menunjukkan penurunan pada metrik terkait.
+
+### 6.6 Strategi Optimasi dan Evaluasi
+
+- **Data training:** digunakan untuk melatih model.
+- **Data validation:** digunakan selama pencarian hiperparameter oleh Optuna. Macro F1-score pada validation set dapat digunakan sebagai *objective metric* untuk menentukan konfigurasi terbaik.
+- **Data testing:** digunakan untuk mengevaluasi performa akhir model baseline dan model hasil optimasi menggunakan test set yang sama.
+
+Test set tidak digunakan untuk memilih hiperparameter agar evaluasi akhir tetap objektif dan mengurangi risiko kebocoran data (*data leakage*).
+
+### 6.7 Output Evaluasi
+
+Hasil akhir penelitian diharapkan mencakup:
+
+1. Perbandingan nilai accuracy, macro precision, macro recall, dan macro F1-score antara model baseline dan model setelah optimasi.
+2. Confusion matrix untuk masing-masing eksperimen.
+3. Analisis perubahan performa setelah optimasi hiperparameter menggunakan Optuna.
+4. Identifikasi kelas yang memiliki performa klasifikasi terbaik dan terendah.
+5. Konfigurasi hiperparameter terbaik yang diperoleh selama proses optimasi.
+
+**Metrik utama:** Macro F1-score.
+
+**Metrik pendukung:** Accuracy, Macro Precision, Macro Recall, dan Confusion Matrix.
+
+## 7. Proposal Penelitian
+https://1drv.ms/w/c/4a1629ba405cec2e/IQCEfFJ812oAQrNLPx4tvS4kAZPzvHO8ec8mtGclyWG7B1Y?e=bjubki

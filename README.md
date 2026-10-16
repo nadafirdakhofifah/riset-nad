@@ -99,9 +99,9 @@ Metrik yang digunakan dalam penelitian ini meliputi:
 
 Accuracy mengukur proporsi seluruh prediksi yang benar terhadap jumlah keseluruhan data yang dievaluasi.
 
-\[
-Accuracy = \frac{TP+TN}{TP+TN+FP+FN}
-\]
+$$
+Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
+$$
 
 Accuracy digunakan untuk mengetahui ketepatan prediksi model secara keseluruhan. Namun, metrik ini tidak cukup untuk menggambarkan performa pada setiap kelas ketika distribusi data tidak seimbang.
 
@@ -109,9 +109,9 @@ Accuracy digunakan untuk mengetahui ketepatan prediksi model secara keseluruhan.
 
 Precision mengukur proporsi prediksi suatu kelas yang benar dibandingkan dengan seluruh prediksi yang diberikan untuk kelas tersebut.
 
-\[
-Precision = \frac{TP}{TP+FP}
-\]
+$$
+Precision = \frac{TP}{TP + FP}
+$$
 
 Precision membantu mengetahui seberapa tepat model ketika memprediksi suatu kelas penyakit daun kentang.
 
@@ -119,9 +119,9 @@ Precision membantu mengetahui seberapa tepat model ketika memprediksi suatu kela
 
 Recall mengukur proporsi data aktual suatu kelas yang berhasil dikenali dengan benar oleh model.
 
-\[
-Recall = \frac{TP}{TP+FN}
-\]
+$$
+Recall = \frac{TP}{TP + FN}
+$$
 
 Recall penting untuk mengetahui kemampuan model dalam mengenali citra dari setiap kelas, termasuk kelas yang memiliki jumlah data relatif sedikit.
 
@@ -129,9 +129,9 @@ Recall penting untuk mengetahui kemampuan model dalam mengenali citra dari setia
 
 F1-score merupakan rata-rata harmonik antara precision dan recall.
 
-\[
-F1 = 2 \times \frac{Precision \times Recall}{Precision+Recall}
-\]
+$$
+F1\text{-}score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
+$$
 
 F1-score digunakan untuk menilai keseimbangan antara precision dan recall. Penelitian ini akan menggunakan **Macro F1-score sebagai metrik utama** karena setiap kelas mendapatkan bobot yang sama dalam perhitungan, terlepas dari jumlah sampel masing-masing kelas.
 

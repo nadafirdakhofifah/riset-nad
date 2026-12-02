@@ -1,1 +1,33 @@
+## 2. Riset Gap (Research Gap) Penelitian Terdahulu
+
+Penelitian ini diangkat berdasarkan permasalahan ketidakseimbangan data pada klasifikasi penyakit daun kentang serta kebutuhan untuk mengevaluasi efektivitas pembobotan kelas pada fungsi *loss*.
+
+1. **Ketidakseimbangan Dataset (Shabrina et al., 2024):**
+   - Shabrina et al. memperkenalkan *Potato Leaf Disease Dataset in Uncontrolled Environment* yang terdiri atas 3.076 citra dalam tujuh kelas.
+   - Dataset memiliki distribusi sampel yang tidak seimbang, terutama antara kelas Fungi dengan 748 citra dan Nematode dengan 68 citra.
+   - Kondisi tersebut menjadi tantangan dalam proses klasifikasi karena model berpotensi lebih mengutamakan kelas mayoritas.
+
+2. **Penggunaan Arsitektur CNN pada Klasifikasi Penyakit Daun Kentang:**
+   - Penelitian terdahulu telah mengevaluasi beberapa arsitektur CNN, seperti EfficientNetV2B3, MobileNetV3-Large, VGG-16, ResNet50, dan DenseNet121.
+   - Penelitian ini menggunakan EfficientNet-B3 untuk mengevaluasi pengaruh fungsi *loss* terhadap kinerja model pada dataset yang sama.
+
+3. **Penerapan Weighted Cross-Entropy pada Klasifikasi:**
+   - Weighted Cross-Entropy menjadi pendekatan *cost-sensitive learning* untuk menangani ketidakseimbangan kelas.
+   - Penelitian sebelumnya oleh Ahadian et al. (2024) menerapkan *weighted loss* untuk klasifikasi penyakit jagung.
+   - Penelitian ini berfokus pada analisis pengaruh WCE terhadap kinerja EfficientNet-B3 melalui perbandingan langsung dengan fungsi Cross-Entropy standar.
+
+**Fokus kontribusi penelitian:** Menganalisis pengaruh penggunaan Weighted Cross-Entropy terhadap performa EfficientNet-B3 pada klasifikasi penyakit daun kentang, baik berdasarkan metrik evaluasi keseluruhan maupun performa masing-masing kelas.
+
+---
+
+## 3. Peluang Pengembangan
+
+Berdasarkan permasalahan dan penelitian terdahulu, penelitian ini memiliki peluang pengembangan sebagai berikut:
+
+1. **Penggunaan EfficientNet-B3:** Memanfaatkan arsitektur CNN dengan pendekatan *compound scaling* dan *transfer learning* untuk mempelajari karakteristik visual penyakit daun kentang.
+2. **Penerapan Weighted Cross-Entropy:** Memberikan bobot berbeda pada setiap kelas berdasarkan distribusi data latih untuk mengurangi kecenderungan model dalam mengutamakan kelas mayoritas.
+3. **Analisis Perbandingan Fungsi Loss:** Melakukan eksperimen terkontrol menggunakan Cross-Entropy dan Weighted Cross-Entropy dengan arsitektur serta konfigurasi pelatihan yang sama.
+4. **Evaluasi Per Kelas:** Menganalisis perubahan nilai precision, recall, dan F1-score pada setiap kelas untuk mengetahui efektivitas pembobotan kelas, khususnya terhadap kelas minoritas.
+
+---
 
